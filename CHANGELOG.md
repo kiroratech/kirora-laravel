@@ -4,7 +4,7 @@ All notable changes to `kirora/kirora-laravel` are documented here. This project
 [Semantic Versioning](https://semver.org/); before 1.0, minor releases may include
 breaking changes.
 
-## 0.1.0 - Unreleased
+## 0.1.0 - 2026-11-11
 
 First release, for Laravel 12 (PHP 8.2 or later) and Laravel 13 (PHP 8.3 or later), over
 `kirora/kirora-php` 0.1.

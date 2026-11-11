@@ -26,17 +26,6 @@
         "pestphp/pest": "^3.0 || ^4.0",
         "phpstan/phpstan": "^2.0"
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../kirora-php",
-            "options": {
-                "versions": {
-                    "kirora/kirora-php": "0.1.0"
-                }
-            }
-        }
-    ],
     "autoload": {
         "psr-4": {
             "Kirora\\Laravel\\": "src/"

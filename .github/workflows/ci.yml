@@ -15,13 +15,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# Until kirora/kirora-php is on Packagist, composer.json requires it from ../kirora-php,
-# so each job checks both repositories out side by side. Once it's published, drop the
-# path repository and the second checkout, and these jobs run from the workspace root.
-defaults:
-  run:
-    working-directory: kirora-laravel
-
 jobs:
   # Checks whose result doesn't depend on the PHP or Laravel version, so they run once.
   lint:
@@ -30,12 +23,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: kirora-laravel
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: kiroratech/kirora-php
-          path: kirora-php
           persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
@@ -74,12 +61,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: kirora-laravel
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: kiroratech/kirora-php
-          path: kirora-php
           persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:

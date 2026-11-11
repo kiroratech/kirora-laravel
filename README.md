@@ -300,7 +300,8 @@ foreach ($sent->skippedChannels as $skipped) {
 
 Reuse the same idempotency key when your application retries the same operation with
 the same body. The SDK also retries eligible failures automatically. A successful send
-can leave a requested channel unsent, so inspect `skippedChannels` as shown above.
+can leave a requested channel unsent, so inspect `skippedChannels` as shown above. With
+`cc` or `bcc` addresses, also inspect `skippedCopies`.
 
 For inline email, pass `subject`, `from`, and `html` or `text` in `email`. You can render
 a Blade view for `html`; any Kirora merge tags left in the rendered content must have
@@ -414,15 +415,12 @@ For integration help, email [support@kirora.io](mailto:support@kirora.io).
 
 ## Development
 
-For repository development, `composer.json` currently resolves the SDK through a
-Composer path repository at `../kirora-php`. Check both repositories out side by side.
-
 `composer.lock` isn't committed, so `composer install` resolves dependencies for your PHP
 version. On PHP 8.3 or later you get Laravel 13, Testbench 11 and Pest 4. On PHP 8.2 you
 get Laravel 12, Testbench 10 and Pest 3. To test the other Laravel version, run
 `composer update --with="laravel/framework:^12"` (or `^13`), as CI does.
 
-From `kirora-laravel`, run:
+Run:
 
 ```sh
 composer install
