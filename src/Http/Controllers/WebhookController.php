@@ -39,6 +39,7 @@ class WebhookController implements HasMiddleware
         'message.complained' => Events\MessageComplained::class,
         'message.opened' => Events\MessageOpened::class,
         'message.clicked' => Events\MessageClicked::class,
+        'message.replied' => Events\MessageReplied::class,
         'message.failed' => Events\MessageFailed::class,
         'message.skipped' => Events\MessageSkipped::class,
         'message.sent' => Events\MessageSent::class,

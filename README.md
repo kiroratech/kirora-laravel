@@ -20,7 +20,7 @@ verified Kirora webhooks as Laravel events.
 - [Configuration](#configuration)
 - [Usage](#usage)
 - [Webhooks](#webhooks)
-- [Sending email](#sending-email)
+- [Sending messages](#sending-messages)
 - [Testing your code](#testing-your-code)
 - [Troubleshooting](#troubleshooting)
 - [Compatibility](#compatibility) and [development](#development)
@@ -210,6 +210,7 @@ every webhook, then the event for its type:
 | `message.delivered`       | `MessageDelivered`      |
 | `message.opened`          | `MessageOpened`         |
 | `message.clicked`         | `MessageClicked`        |
+| `message.replied`         | `MessageReplied`        |
 | `message.bounced`         | `MessageBounced`        |
 | `message.complained`      | `MessageComplained`     |
 | `message.failed`          | `MessageFailed`         |
@@ -275,11 +276,12 @@ Register custom routes outside `web`, or exclude their URI from your
 application's CSRF protection. Rebuild the route cache after changing route settings
 if your deployment uses `php artisan route:cache`.
 
-## Sending email
+## Sending messages
 
-Send transactional email through `Kirora::transactional()->send()`. Configure your
-workspace's email sending setup and template first, then replace `order-receipt` with
-your template's alias or ID. This example uses your application's `$user` and `$order`:
+Send email, push and SMS through `Kirora::transactional()->send()`. For email,
+configure your workspace's email sending setup and template first, then replace
+`order-receipt` with your template's alias or ID. This example uses your application's
+`$user` and `$order`:
 
 ```php
 use Kirora\Laravel\Facades\Kirora;
@@ -306,8 +308,12 @@ can leave a requested channel unsent, so inspect `skippedChannels` as shown abov
 For inline email, pass `subject`, `from`, and `html` or `text` in `email`. You can render
 a Blade view for `html`; any Kirora merge tags left in the rendered content must have
 their required values in `data`. Each send addresses one recipient. The package exposes
-Kirora's API directly and does not register a `Mail::to()` / `Mailable` transport. See
-[transactional messages](https://github.com/kiroratech/kirora-php#transactional-messages)
+Kirora's API directly and does not register a `Mail::to()` / `Mailable` transport.
+
+For SMS, connect an SMS provider to your workspace, then pass an E.164 number in
+`to.phone` and a `body` in `sms`.
+
+See [transactional messages](https://github.com/kiroratech/kirora-php/blob/main/docs/usage.md#transactional-messages)
 for payload examples and channel behavior.
 
 ## Testing your code
@@ -406,7 +412,7 @@ behavior separately, including duplicate-event handling and queue failures.
 
 - **Laravel 12:** PHP 8.2 or later.
 - **Laravel 13:** PHP 8.3 or later; see [Laravel’s server requirements](https://laravel.com/docs/13.x/deployment#server-requirements).
-- **SDK:** `kirora/kirora-php` 0.1.
+- **SDK:** `kirora/kirora-php` 0.2.
 - **Releases:** before 1.0, minor releases may include breaking changes. See the
   [changelog](CHANGELOG.md).
 

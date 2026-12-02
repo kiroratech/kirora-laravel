@@ -20,7 +20,7 @@ final class KiroraServiceProvider extends ServiceProvider
     /**
      * The version of this package, sent in the `User-Agent` header beside the SDK's.
      */
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
 
     /**
      * Bind a PSR-18 client under this name to send the SDK's requests with it, such as a
